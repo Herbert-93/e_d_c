@@ -35,13 +35,15 @@ export default function Navbar() {
           <img
             src={logoImg}
             alt="Elegant Dental Care Logo"
-            className="w-11 h-11 rounded-full object-cover ring-2 ring-navy/15 group-hover:ring-leaf transition"
+            className="w-14 h-14 rounded-full object-cover ring-2 ring-navy/15 group-hover:ring-leaf transition"
           />
-          <div className="leading-tight">
-            <div className="text-base font-serif font-bold tracking-wide text-ink">
-              <span className="text-navy">Elegant</span> <span className="text-leaf-dark">Dental</span>
-            </div>
-            <div className="text-[10px] tracking-widest uppercase text-navy/60 font-light">Care</div>
+          <div className="leading-none whitespace-nowrap">
+            <span className="block font-serif font-bold text-2xl sm:text-[28px] text-navy">Elegant</span>
+            <span className="block font-sans font-semibold text-[13px] sm:text-sm tracking-[0.08em] text-leaf-dark">Dental Care</span>
+            <svg viewBox="0 0 100 10" preserveAspectRatio="none" className="w-full h-2 mt-0.5 text-leaf" aria-hidden="true">
+              <path d="M2 2Q50 12 98 2" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+            <span className="block font-serif italic text-[11px] sm:text-xs text-navy/80">Precision, Care, Confidence</span>
           </div>
         </a>
 
