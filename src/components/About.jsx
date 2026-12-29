@@ -48,11 +48,11 @@ export default function About() {
             {/* Stats grid */}
             <div className="grid grid-cols-2 gap-6">
               {stats.map((stat, i) => (
-                <div key={i} className="flex items-start gap-4 p-4 bg-mist rounded-sm border border-mist-dark">
-                  <div className="mt-0.5">{stat.icon}</div>
-                  <div>
-                    <div className="text-lg font-serif font-bold text-navy">{stat.value}</div>
-                    <div className="text-xs text-gray-500 font-light uppercase tracking-widest">{stat.label}</div>
+                <div key={i} className="flex flex-col xl:flex-row items-start gap-3 p-3 sm:p-4 min-w-0 bg-mist rounded-sm border border-mist-dark">
+                  <div className="mt-0.5 shrink-0">{stat.icon}</div>
+                  <div className="min-w-0">
+                    <div className="text-base sm:text-lg leading-snug font-serif font-bold text-navy">{stat.value}</div>
+                    <div className="text-xs text-gray-500 font-light uppercase tracking-wide">{stat.label}</div>
                   </div>
                 </div>
               ))}
