@@ -1,5 +1,5 @@
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
-import { useState } from 'react';
+import { BookingForm, PreferToCall } from './Booking';
 import { phones, address, email, hours } from '../clinic';
 import exteriorDay from '../assets/photos/exterior-day.jpg';
 
@@ -11,19 +11,6 @@ const contactInfo = [
 ];
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', phone: '', email: '', service: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // In a real deployment, connect to an email service like EmailJS, Formspree, etc.
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
-    setForm({ name: '', phone: '', email: '', service: '', message: '' });
-  };
-
   return (
     <section id="contact" className="py-24 bg-mist">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
@@ -78,85 +65,9 @@ export default function Contact() {
           </div>
 
           {/* Booking form */}
-          <div className="bg-white p-8 sm:p-10 shadow-card">
-            {submitted && (
-              <div className="mb-6 p-4 bg-leaf/10 border border-leaf text-leaf-dark text-sm font-medium text-center">
-                ✓ Thank you! We'll be in touch shortly to confirm your appointment.
-              </div>
-            )}
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid sm:grid-cols-2 gap-5">
-                <div>
-                  <label className="block text-xs uppercase tracking-widest text-gray-500 mb-2">Full Name *</label>
-                  <input
-                    type="text"
-                    name="name"
-                    required
-                    value={form.name}
-                    onChange={handleChange}
-                    placeholder="Your name"
-                    className="w-full border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-leaf bg-mist font-light"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs uppercase tracking-widest text-gray-500 mb-2">Phone</label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={form.phone}
-                    onChange={handleChange}
-                    placeholder="07XX XXX XXX"
-                    className="w-full border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-leaf bg-mist font-light"
-                  />
-                </div>
-              </div>
-              <div>
-                <label className="block text-xs uppercase tracking-widest text-gray-500 mb-2">Email *</label>
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  value={form.email}
-                  onChange={handleChange}
-                  placeholder="your@email.com"
-                  className="w-full border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-leaf bg-mist font-light"
-                />
-              </div>
-              <div>
-                <label className="block text-xs uppercase tracking-widest text-gray-500 mb-2">Service Needed</label>
-                <select
-                  name="service"
-                  value={form.service}
-                  onChange={handleChange}
-                  className="w-full border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-leaf bg-mist font-light text-gray-600 appearance-none"
-                >
-                  <option value="">Select a service</option>
-                  <option>Cosmetic Dentistry</option>
-                  <option>General Care</option>
-                  <option>Dental Implants</option>
-                  <option>Teeth Whitening</option>
-                  <option>Orthodontics</option>
-                  <option>Emergency Dental</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs uppercase tracking-widest text-gray-500 mb-2">Message</label>
-                <textarea
-                  name="message"
-                  rows={4}
-                  value={form.message}
-                  onChange={handleChange}
-                  placeholder="Tell us a bit about what you need..."
-                  className="w-full border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-leaf bg-mist font-light resize-none"
-                />
-              </div>
-              <button
-                type="submit"
-                className="w-full bg-navy hover:bg-navy-deep text-white py-4 uppercase tracking-[0.2em] text-xs font-medium"
-              >
-                Request Appointment
-              </button>
-            </form>
+          <div data-reveal className="bg-white p-6 sm:p-10 shadow-card">
+            <PreferToCall />
+            <BookingForm />
           </div>
         </div>
       </div>
