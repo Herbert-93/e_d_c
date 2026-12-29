@@ -21,7 +21,7 @@ function Chat({ close }) {
   useEffect(() => end.current?.scrollIntoView({ block: 'nearest' }), [log]);
   const ask = (q) => { if (q.trim()) { setLog((l) => [...l, ['me', q], ['bot', reply(q)]]); setText(''); } };
   return (
-    <div className="pop fixed z-50 right-3 bottom-24 w-[min(92vw,22rem)] bg-white shadow-elegant rounded-2xl overflow-hidden flex flex-col">
+    <div className="pop fixed z-50 right-3 bottom-40 w-[min(92vw,22rem)] bg-white shadow-elegant rounded-2xl overflow-hidden flex flex-col">
       <div className="bg-navy text-white p-3 flex items-center gap-2"><Bot className="text-leaf" /><b className="flex-1">Dr Nasif</b><button onClick={close} aria-label="Close chat"><X /></button></div>
       <div className="h-[min(18rem,40vh)] overflow-y-auto p-3 space-y-2 bg-mist text-sm" aria-live="polite">
         {log.map(([who, t], i) => <p key={i} className={`pop w-fit max-w-[85%] px-3 py-2 rounded-2xl ${who === 'me' ? 'ml-auto bg-navy text-white' : 'bg-white'}`}>{t}</p>)}
@@ -46,9 +46,11 @@ export default function Floating() {
   return (
     <>
       {chat && <Chat close={() => setChat(false)} />}
-      <a href={`tel:${phones[0].tel}`} aria-label="Call the clinic" className={`${fab} fixed z-40 left-4 bottom-5 bg-navy text-white ring-2 ring-white`}><Phone /></a>
-      <div className="fixed z-40 right-4 bottom-5 flex gap-3">
-        <button onClick={() => setChat(!chat)} aria-label="Chat with Dr Nasif" className={`${fab} bg-white text-navy`}><Bot /></button>
+      <a href={`tel:${phones[0].tel}`} aria-label="Call the clinic" className={`${fab} glow shimmer fixed z-40 left-4 bottom-5 bg-leaf text-navy-deep border-2 border-white`}><Phone className="wiggle w-7 h-7" fill="currentColor" /></a>
+      <div className="fixed z-40 right-4 bottom-5 flex flex-col items-end gap-3">
+        <button onClick={() => setChat(!chat)} aria-expanded={chat} aria-label={chat ? 'Close chat' : 'Chat with Dr Nasif'} className="glow shimmer relative h-14 min-w-[3.5rem] rounded-full flex items-center justify-center gap-2 px-4 bg-navy text-white border-2 border-leaf shadow-elegant font-semibold text-sm hover:scale-105">
+          {chat ? <X /> : <><Bot className="w-6 h-6 text-leaf-light" />Chat with Dr Nasif</>}
+        </button>
         <a href={waLink()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Elegant Dental Care" className={`${fab} ring bg-[#25D366] text-white`}>
           <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.500z" /><path fill="currentColor" stroke="none" d="M8.5 7.500c.5-.3 1 0 1.200.5l.8 1.900-.8 1c.8 1.600 1.900 2.700 3.500 3.400l.9-1 2 1c0 1.200-1 2-2.100 2-3 0-7-4-6.800-6.800 0-.8.600-1.600 1.300-2z" /></svg>
         </a>
