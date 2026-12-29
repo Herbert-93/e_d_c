@@ -65,3 +65,8 @@ section[id] { scroll-margin-top: 96px; }
 .shimmer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.22) 50%, transparent 65%); transform: translateX(-120%); animation: shine 7s ease-in-out infinite; pointer-events: none; }
 @keyframes shine { 0%, 75% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
 @media (prefers-reduced-motion: reduce) { .shimmer::after { display: none; } }
+
+/* Keep text inside its box */
+body { overflow-wrap: break-word; }
+.grid > *, .flex > * { min-width: 0; }
+.marquee, .marquee > * { min-width: max-content; }
