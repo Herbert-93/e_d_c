@@ -30,7 +30,7 @@ export default function Gallery() {
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
           {images.map((img, i) => (
-            <figure key={i} className="group overflow-hidden relative aspect-[3/4] bg-mist-dark">
+            <figure key={i} data-reveal className="group overflow-hidden relative aspect-[3/4] bg-mist-dark">
               <img
                 src={img.src}
                 alt={img.alt}
