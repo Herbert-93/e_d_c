@@ -39,7 +39,7 @@ function App() {
     <div className="min-h-screen overflow-x-clip">
       <Navbar />
       {onPricing ? <Pricing /> : (
-        <><Hero /><Marquee /><About /><Services /><Visit /><Testimonials /><Gallery /><Contact /></>
+        <><Marquee /><Hero /><About /><Services /><Visit /><Testimonials /><Gallery /><Contact /></>
       )}
       <div className="pb-20 bg-navy-deep"><Footer /></div>
       <Floating />
