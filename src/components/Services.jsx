@@ -47,11 +47,15 @@ export default function Services() {
           </p>
         </div>
 
+        <p className="text-center -mt-8 mb-10"><a href="#/pricing" className="text-leaf-dark underline font-medium">See our prices</a></p>
+
         {/* Services grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((s, i) => (
             <div
               key={i}
+              data-reveal
+              style={{ transitionDelay: `${(i % 3) * 120}ms` }}
               className="bg-white group overflow-hidden shadow-card hover:shadow-elegant transition-shadow duration-300"
             >
               {/* Brand accent bar */}
