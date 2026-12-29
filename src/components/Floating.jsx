@@ -27,7 +27,7 @@ function Chat({ close }) {
         {log.map(([who, t], i) => <p key={i} className={`pop w-fit max-w-[85%] px-3 py-2 rounded-2xl ${who === 'me' ? 'ml-auto bg-navy text-white' : 'bg-white'}`}>{t}</p>)}
         <div ref={end} />
       </div>
-      <div className="flex gap-2 overflow-x-auto p-2 text-xs">
+      <div className="flex flex-wrap gap-2 p-2 text-xs">
         <button onClick={() => openBooking()} className="bg-leaf text-navy-deep rounded-full px-3 py-1 font-semibold">Book</button>
         <a href="#/pricing" onClick={close} className="border rounded-full px-3 py-1">Prices</a>
         {['Opening hours', 'Location', 'I am in pain'].map((q) => <button key={q} onClick={() => ask(q)} className="border rounded-full px-3 py-1 whitespace-nowrap">{q}</button>)}
