@@ -5,7 +5,7 @@ const stats = [
   { icon: <Users className="w-7 h-7 text-leaf-dark" />, value: 'Friendly Team', label: 'Caring, trained staff' },
   { icon: <Cpu className="w-7 h-7 text-leaf-dark" />, value: 'Modern Equipment', label: 'Comfortable treatment rooms' },
   { icon: <Heart className="w-7 h-7 text-leaf-dark" />, value: 'Gentle Care', label: 'For the whole family' },
-  { icon: <Clock className="w-7 h-7 text-leaf-dark" />, value: '6 Days', label: 'A week' },
+  { icon: <Clock className="w-7 h-7 text-leaf-dark" />, value: '7 Days', label: 'Open every week' },
 ];
 
 export default function About() {
@@ -29,7 +29,7 @@ export default function About() {
           </div>
 
           {/* Text */}
-          <div className="order-1 lg:order-2">
+          <div data-reveal className="order-1 lg:order-2">
             <p className="text-leaf-dark uppercase tracking-[0.3em] text-xs font-medium mb-4">About Us</p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl mb-2 leading-tight">
               Dentistry With
