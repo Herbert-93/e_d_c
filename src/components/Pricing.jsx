@@ -15,7 +15,7 @@ export default function Pricing() {
               {g.items.map((i) => (
                 <li key={i.name} className="flex justify-between gap-3 py-2.5 border-b border-mist-dark text-sm">
                   <span>{i.name}</span>
-                  {i.price ? <b className="text-navy whitespace-nowrap">{i.price}</b> : <a className="text-leaf-dark underline whitespace-nowrap" target="_blank" rel="noopener noreferrer" href={waLink(`Hello, what is the price of: ${i.name}?`)}>Ask for price</a>}
+                  {i.price ? <b className="text-navy shrink-0 text-right">{i.price}</b> : <a className="text-leaf-dark underline shrink-0 whitespace-nowrap" target="_blank" rel="noopener noreferrer" href={waLink(`Hello, what is the price of: ${i.name}?`)}>Ask for price</a>}
                 </li>
               ))}
             </ul>
