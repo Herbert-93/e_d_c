@@ -1,11 +1,12 @@
-import { Phone, Mail, MapPin, Instagram, Facebook, Twitter } from 'lucide-react';
+import { Phone, Mail, MapPin } from 'lucide-react';
 import logoImg from '../assets/logo.jpeg';
-import { phones, address, email, hours } from '../clinic';
+import { phones, address, email, hours, waLink } from '../clinic';
 
 const quickLinks = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },
+  { label: 'Prices', href: '#/pricing' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -20,11 +21,6 @@ const services = [
 ];
 
 export default function Footer() {
-  const scrollTo = (href) => {
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <footer className="bg-navy-deep text-white border-t-4 border-leaf">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-16 pb-8">
@@ -43,18 +39,7 @@ export default function Footer() {
             <p className="text-white/70 font-light text-sm leading-relaxed mb-6">
               Excellence in every smile. Premium dental care combining luxury with the very latest technology.
             </p>
-            <div className="flex gap-3">
-              {[Facebook, Instagram, Twitter].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="w-9 h-9 bg-white/5 hover:bg-leaf hover:text-navy-deep flex items-center justify-center transition-colors"
-                  aria-label="Social link"
-                >
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
-            </div>
+            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="text-leaf underline text-sm">Message us on WhatsApp</a>
           </div>
 
           {/* Quick links */}
@@ -65,7 +50,6 @@ export default function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    onClick={(e) => { e.preventDefault(); scrollTo(link.href); }}
                     className="text-white/70 hover:text-leaf text-sm font-light transition-colors"
                   >
                     {link.label}
@@ -83,7 +67,6 @@ export default function Footer() {
                 <li key={s}>
                   <a
                     href="#services"
-                    onClick={(e) => { e.preventDefault(); scrollTo('#services'); }}
                     className="text-white/70 hover:text-leaf text-sm font-light transition-colors"
                   >
                     {s}
