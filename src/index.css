@@ -61,3 +61,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .smile { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s .4s ease forwards; }
 @media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; translate: none; } .smile { stroke-dashoffset: 0; } }
 section[id] { scroll-margin-top: 72px; }
+
+/* Shimmer and glow for the call and chat buttons */
+.shimmer { overflow: hidden; }
+.shimmer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.7) 50%, transparent 70%); transform: translateX(-120%); animation: shine 2.8s ease-in-out infinite; pointer-events: none; }
+@keyframes shine { 55%, 100% { transform: translateX(120%); } }
+.glow { animation: glow 1.8s ease-in-out infinite; }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 6px 1px rgba(56,176,72,.6); } 50% { box-shadow: 0 0 22px 8px rgba(56,176,72,.85); } }
+.wiggle { animation: wiggle 2.4s ease-in-out infinite; }
+@keyframes wiggle { 0%, 60%, 100% { transform: rotate(0); } 65%, 75% { transform: rotate(-15deg); } 70%, 80% { transform: rotate(15deg); } }
+@media (prefers-reduced-motion: reduce) { .shimmer::after { display: none; } }
