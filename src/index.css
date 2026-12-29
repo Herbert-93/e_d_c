@@ -58,7 +58,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .smile { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s .4s ease forwards; }
 @media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; translate: none; } .smile { stroke-dashoffset: 0; } }
-section[id] { scroll-margin-top: 72px; }
+section[id] { scroll-margin-top: 96px; }
 
 /* A faint, occasional shimmer on the assistant button only */
 .shimmer { overflow: hidden; }
