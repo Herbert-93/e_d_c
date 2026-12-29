@@ -1,8 +1,23 @@
 import { ChevronDown } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { openBooking, hours } from '../clinic';
+import roomImg from '../assets/photos/treatment-room.jpg';
+import teamImg from '../assets/photos/staff-lobby.jpg';
 import heroImg from '../assets/photos/exterior-night.jpg';
 
 export default function Hero() {
   const go = (id) => document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
+
+  const photos = [heroImg, roomImg, teamImg];
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => setN((i) => (i + 1) % 3), 4500);
+    return () => clearInterval(t);
+  }, []);
+  const hour = +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Africa/Kampala' }).format(new Date());
+  const weekend = /Sat|Sun/.test(new Date().toLocaleDateString('en-US', { weekday: 'short', timeZone: 'Africa/Kampala' }));
+  const open = hour >= (weekend ? 10 : 9) && hour < 22;
 
   return (
     <section id="home" className="relative overflow-hidden bg-navy text-white">
@@ -12,7 +27,7 @@ export default function Hero() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-0 lg:min-h-[640px] grid lg:grid-cols-2 gap-12 items-center">
         {/* Text */}
-        <div className="max-w-xl">
+        <div className="pop max-w-xl">
           <p className="text-leaf uppercase tracking-[0.3em] text-xs font-medium mb-5">
             Premium Dental Care
           </p>
@@ -20,12 +35,14 @@ export default function Hero() {
             Your Smile,{' '}
             <span className="italic text-leaf font-light block">Our Passion.</span>
           </h1>
+          <svg viewBox="0 0 300 40" className="w-56 -mt-4 mb-6 text-leaf" aria-hidden="true"><path className="smile" pathLength="1" d="M5 5Q150 60 295 5" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" /></svg>
+          <p className="mb-4 text-sm" title={hours.join(', ')}><span className={`inline-block w-2 h-2 rounded-full mr-2 ${open ? 'bg-leaf animate-pulse' : 'bg-gray-400'}`} />{open ? 'Open now, until 10 PM' : 'Closed now. You can still send a booking request.'}</p>
           <p className="text-white/80 text-base sm:text-lg mb-10 font-light leading-relaxed max-w-lg">
             Experience world-class dental care crafted for comfort and confidence. At Elegant Dental Care, we blend luxury with clinical excellence.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <button
-              onClick={() => go('#contact')}
+              onClick={() => openBooking()}
               className="bg-leaf hover:bg-leaf-light text-navy-deep px-8 py-4 uppercase tracking-[0.2em] text-xs font-semibold"
             >
               Book Appointment
@@ -48,6 +65,9 @@ export default function Hero() {
               alt="Elegant Dental Care clinic entrance, lit up at night"
               className="relative w-full aspect-[4/5] object-cover shadow-elegant"
             />
+            <div className="absolute inset-0 overflow-hidden">
+              {photos.map((src, i) => <img key={src} src={src} alt="" className={`zoom absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${i === n ? 'opacity-100' : 'opacity-0'}`} />)}
+            </div>
           </div>
         </div>
       </div>
