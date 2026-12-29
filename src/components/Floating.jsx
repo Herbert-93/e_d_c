@@ -53,7 +53,7 @@ export default function Floating() {
         </a>
       </div>
       <button onClick={() => setChat(!chat)} aria-expanded={chat} aria-label={chat ? 'Close chat' : 'Chat with Dr Nasif'} className="shimmer fixed z-40 right-3 sm:right-5 bottom-5 h-12 sm:h-14 min-w-[3rem] rounded-full flex items-center justify-center gap-2 px-3 sm:px-5 bg-navy text-white border border-leaf shadow-elegant font-medium text-xs sm:text-sm hover:scale-105">
-        {chat ? <X /> : <><Bot className="w-5 h-5 text-leaf-light" />Chat with Dr Nasif</>}
+        {chat ? <X /> : <><Bot className="w-5 h-5 text-leaf-light" />Chat with Us</>}
       </button>
     </>
   );
