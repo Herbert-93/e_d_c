@@ -62,6 +62,11 @@ export default function Contact() {
                 Look for the green and navy sign
               </figcaption>
             </figure>
+
+            <iframe title="Map to Elegant Dental Care" src="https://maps.google.com/maps?q=0.4059282,32.6422577&z=16&output=embed" className="w-full h-64 mt-4 border-0" loading="lazy" />
+            <a href="https://www.google.com/maps/dir/?api=1&destination=0.4059282,32.6422577&destination_place_id=ChIJn9YnCwC3fRcRfMn0a_k7PjI" target="_blank" rel="noopener noreferrer" className="flex justify-center items-center gap-2 bg-navy text-white py-4 font-semibold hover:bg-leaf hover:text-navy-deep">
+              <MapPin className="w-5 h-5" />Get directions
+            </a>
           </div>
 
           {/* Booking form */}
