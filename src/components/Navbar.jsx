@@ -1,4 +1,4 @@
-import { Menu, X, Calendar } from 'lucide-react';
+import { Calendar, ArrowUpRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import logoImg from '../assets/logo.jpeg';
 import { openBooking } from '../clinic';
@@ -23,6 +23,12 @@ export default function Navbar() {
   }, []);
 
   const handleNavClick = () => setIsOpen(false);
+
+  useEffect(() => {
+    const esc = (e) => e.key === 'Escape' && setIsOpen(false);
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, []);
 
   return (
     <nav className={`sticky top-0 z-50 transition-all duration-300 ${
@@ -54,7 +60,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={handleNavClick}
-              className="text-ink/70 hover:text-leaf-dark uppercase text-xs tracking-widest font-light"
+              className="navlink text-ink/70 hover:text-leaf-dark uppercase text-xs tracking-widest font-light py-2"
             >
               {link.label}
             </a>
@@ -67,33 +73,26 @@ export default function Navbar() {
 
         {/* Mobile toggle */}
         <button
-          className="lg:hidden p-2 text-ink hover:text-leaf-dark"
+          className={`burger lg:hidden shrink-0 w-12 h-12 rounded-full bg-navy flex flex-col items-center justify-center gap-[5px] shadow-card ${isOpen ? 'open' : ''}`}
           onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isOpen}
         >
-          {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          <span /><span /><span />
         </button>
       </div>
 
       {/* Mobile menu */}
-      {isOpen && (
-        <div className="lg:hidden bg-white border-t border-mist-dark px-6 py-5 flex flex-col gap-4">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={handleNavClick}
-              className="text-sm uppercase tracking-widest text-ink/70 hover:text-leaf-dark py-1 font-light"
-            >
-              {link.label}
-            </a>
-          ))}
-          <button onClick={() => { setIsOpen(false); openBooking(); }} className="mt-2 flex items-center justify-center gap-2 bg-navy text-white py-3 uppercase tracking-widest text-xs font-medium">
-            <Calendar className="w-3.5 h-3.5" />
-            Book appointment
-          </button>
-        </div>
-      )}
+      <div className={`menu lg:hidden absolute top-full inset-x-0 h-[calc(100dvh-90px)] overflow-y-auto overscroll-contain bg-gradient-to-b from-navy to-navy-deep px-6 pt-4 pb-10 ${isOpen ? 'open' : ''}`}>
+        {navLinks.map((link, i) => (
+          <a key={link.href} href={link.href} onClick={handleNavClick} style={{ '--i': i }} className="item flex justify-between items-center py-3.5 border-b border-white/10 font-serif text-3xl text-white hover:text-leaf-light">
+            {link.label}<ArrowUpRight className="w-6 h-6 text-leaf" />
+          </a>
+        ))}
+        <button onClick={() => { setIsOpen(false); openBooking(); }} style={{ '--i': navLinks.length }} className="item w-full mt-6 flex items-center justify-center gap-2 bg-leaf text-navy-deep py-4 rounded-full font-semibold">
+          <Calendar className="w-4 h-4" />Book appointment
+        </button>
+      </div>
     </nav>
   );
 }
