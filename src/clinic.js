@@ -9,7 +9,7 @@ export const phones = [
 // TODO: replace with the clinic's real details
 export const address = 'Kira, Mulawa City Mall\nWakiso, Uganda';
 export const email = 'elegantdentalcare2026@gmail.com';
-export const hours = ['Mon–Fri: 9:00 AM – 10:00 PM', 'Saturday: 10:00 AM – 10:00 PM', 'Sunday: 10:00 AM – 10:00 PM'];
+export const hours = ['Mon–Sat: 8:00 AM – 11:00 PM', 'Sunday: 8:00 AM – 10:00 PM'];
 
 export const whatsapp = '256778635607';
 export const waLink = (text = 'Hello Elegant Dental Care, I would like to book an appointment.') =>
