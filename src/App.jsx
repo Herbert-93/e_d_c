@@ -8,6 +8,7 @@ import Gallery from './components/Gallery';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Pricing from './components/Pricing';
+import PageTransition from './components/PageTransition';
 import Floating from './components/Floating';
 import { BookingDialog } from './components/Booking';
 import { Marquee, Visit } from './components/Extras';
@@ -44,6 +45,7 @@ function App() {
       <div className="pb-20 bg-navy-deep"><Footer /></div>
       <Floating />
       <BookingDialog />
+      <PageTransition />
     </div>
   );
 }
