@@ -1,3 +1,4 @@
+import { goTo } from './PageTransition';
 import { ChevronDown } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { openBooking, hours } from '../clinic';
@@ -6,7 +7,7 @@ import teamImg from '../assets/photos/staff-lobby.jpg';
 import heroImg from '../assets/photos/exterior-night.jpg';
 
 export default function Hero() {
-  const go = (id) => document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
+  const go = goTo;
 
   const photos = [heroImg, roomImg, teamImg];
   const [n, setN] = useState(0);
@@ -16,8 +17,8 @@ export default function Hero() {
     return () => clearInterval(t);
   }, []);
   const hour = +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Africa/Kampala' }).format(new Date());
-  const weekend = /Sat|Sun/.test(new Date().toLocaleDateString('en-US', { weekday: 'short', timeZone: 'Africa/Kampala' }));
-  const open = hour >= (weekend ? 10 : 9) && hour < 22;
+  const closes = /Sun/.test(new Date().toLocaleDateString('en-US', { weekday: 'short', timeZone: 'Africa/Kampala' })) ? 22 : 23;
+  const open = hour >= 8 && hour < closes;
 
   return (
     <section id="home" className="relative overflow-hidden bg-navy text-white">
@@ -36,7 +37,7 @@ export default function Hero() {
             <span className="italic text-leaf font-light block">Our Passion.</span>
           </h1>
           <svg viewBox="0 0 300 40" className="w-56 -mt-4 mb-6 text-leaf" aria-hidden="true"><path className="smile" pathLength="1" d="M5 5Q150 60 295 5" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" /></svg>
-          <p className="mb-4 text-sm" title={hours.join(', ')}><span className={`inline-block w-2 h-2 rounded-full mr-2 ${open ? 'bg-leaf animate-pulse' : 'bg-gray-400'}`} />{open ? 'Open now, until 10 PM' : 'Closed now. You can still send a booking request.'}</p>
+          <p className="mb-4 text-sm" title={hours.join(', ')}><span className={`inline-block w-2 h-2 rounded-full mr-2 ${open ? 'bg-leaf animate-pulse' : 'bg-gray-400'}`} />{open ? `Open now, until ${closes - 12} PM` : 'Closed now. You can still send a booking request.'}</p>
           <p className="text-white/80 text-base sm:text-lg mb-10 font-light leading-relaxed max-w-lg">
             Experience world-class dental care crafted for comfort and confidence. At Elegant Dental Care, we blend luxury with clinical excellence.
           </p>
