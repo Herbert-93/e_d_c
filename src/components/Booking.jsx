@@ -5,10 +5,10 @@ import { phones, email, pricing, waLink } from '../clinic';
 export function PreferToCall() {
   return (
     <div className="bg-navy text-white p-4 mb-6">
-      <p className="font-serif text-xl mb-3">Prefer to call?</p>
-      <div className="flex flex-wrap gap-2">
+      <p className="font-serif text-xl mb-3 text-center">Prefer to call?</p>
+      <div className="grid sm:grid-cols-3 gap-2">
         {phones.map((p) => (
-          <a key={p.tel} href={`tel:${p.tel}`} className="flex items-center gap-2 bg-leaf text-navy-deep px-3 py-2 text-sm font-semibold hover:bg-leaf-light">
+          <a key={p.tel} href={`tel:${p.tel}`} className="flex items-center justify-center gap-2 h-11 rounded-full bg-leaf text-navy-deep text-sm font-semibold whitespace-nowrap hover:bg-leaf-light">
             <Phone className="w-4 h-4" />{p.display}
           </a>
         ))}
@@ -17,7 +17,7 @@ export function PreferToCall() {
   );
 }
 
-const field = 'w-full border border-gray-200 bg-mist px-4 py-3 text-sm focus:border-leaf';
+const field = 'block w-full min-w-0 h-12 appearance-auto rounded-lg border border-gray-200 bg-mist px-4 text-sm focus:border-leaf';
 const L = ({ t, children, wide }) => (
   <label className={`block text-sm text-gray-600 ${wide ? 'sm:col-span-2' : ''}`}><span className="block mb-1">{t}</span>{children}</label>
 );
@@ -46,12 +46,12 @@ export function BookingForm({ service = '' }) {
       <L t="Preferred date"><input name="Date" type="date" min={today} required className={field} /></L>
       <L t="Preferred time"><Select name="Time" options={['Morning', 'Afternoon', 'Evening']} /></L>
       <L t="Contact me by" wide><Select name="Contact by" options={['Phone call', 'WhatsApp', 'Email']} /></L>
-      <L t="Anything we should know?" wide><textarea name="Notes" rows="3" className={field} /></L>
-      <button className="sm:col-span-2 flex justify-center gap-2 bg-leaf hover:bg-navy hover:text-white text-navy-deep py-4 font-semibold">
-        <MessageCircle className="w-5 h-5" />Book appointment on WhatsApp
+      <L t="Anything we should know?" wide><textarea name="Notes" rows="3" className={`${field} !h-28 py-3`} /></L>
+      <button className="sm:col-span-2 mt-2 w-full min-h-[3.5rem] px-4 flex items-center justify-center gap-3 rounded-full bg-leaf hover:bg-navy hover:text-white text-navy-deep text-base whitespace-nowrap font-semibold shadow-card">
+        <MessageCircle className="w-5 h-5 shrink-0" />Book on WhatsApp
       </button>
       {msg && (
-        <p role="status" className="sm:col-span-2 text-sm text-leaf-dark">
+        <p role="status" className="sm:col-span-2 text-sm text-center text-leaf-dark">
           Almost done: press send in WhatsApp to deliver your request. No WhatsApp?{' '}
           <a className="underline" href={`mailto:${email}?subject=Appointment request&body=${encodeURIComponent(msg)}`}>Send it by email</a>.
         </p>
