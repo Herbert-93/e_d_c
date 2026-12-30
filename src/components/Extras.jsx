@@ -18,7 +18,7 @@ const steps = [
   ['Your plan', 'You hear the options and costs before any treatment.'],
 ];
 const faqs = [
-  ['Are you open on weekends?', 'Yes. Saturday and Sunday, 10:00 AM to 10:00 PM.'],
+  ['Are you open on weekends?', 'Yes. Saturday 8:00 AM to 11:00 PM, and Sunday 8:00 AM to 10:00 PM.'],
   ['What if I have sudden tooth pain?', 'Call us straight away. For trouble breathing or swallowing, or fast-spreading swelling, go to a hospital emergency unit.'],
   ['How much will my treatment cost?', 'See the Prices page or message us. The dentist confirms the cost after examining you.'],
   ['Can children visit?', 'Yes, we care for the whole family.'],
