@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -70,3 +70,22 @@ section[id] { scroll-margin-top: 96px; }
 body { overflow-wrap: break-word; }
 .grid > *, .flex > * { min-width: 0; }
 .marquee, .marquee > * { min-width: max-content; }
+
+/* Menu button, menu and page transition */
+.burger span { display: block; width: 22px; height: 2.5px; border-radius: 2px; background: #fff; transition: transform .35s, opacity .2s, width .3s; }
+.burger span:nth-child(2) { width: 14px; background: #7ed98c; }
+.burger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; width: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+.menu { visibility: hidden; clip-path: circle(0 at calc(100% - 44px) -40px); transition: clip-path .6s ease, visibility .6s; }
+.menu.open { visibility: visible; clip-path: circle(160% at calc(100% - 44px) -40px); }
+.menu .item { opacity: 0; transform: translateY(28px); transition: opacity .4s, transform .4s; }
+.menu.open .item { opacity: 1; transform: none; transition-delay: calc(var(--i) * 70ms + 180ms); }
+.navlink { position: relative; }
+.navlink::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #38b048; transform: scaleX(0); transition: transform .3s; }
+.navlink:hover::after, .navlink:focus-visible::after { transform: scaleX(1); }
+.curtain.cover { animation: cover .55s cubic-bezier(.7,0,.3,1) both; }
+.curtain.reveal { animation: reveal .65s cubic-bezier(.7,0,.3,1) both; }
+@keyframes cover { from { clip-path: circle(0 at 50% 50%); } to { clip-path: circle(100% at 50% 50%); } }
+@keyframes reveal { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
+.quick { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .45s .15s ease forwards; }
